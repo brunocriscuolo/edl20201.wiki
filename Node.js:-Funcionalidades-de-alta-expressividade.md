@@ -26,4 +26,6 @@ console.log("Retorno 2")
 console.log("Retorno 3")
 ```
 
+Nesse exemplo, como a função de callback é chamada entre as linhas ```javascript console.log("Retorno 1")``` e ```javascript console.log("Retorno 2")```, é de se esperar que o programa resolva primeiramente a leitura do arquivo e então siga a execução sequencial. Contudo, é possível reparar que a saída apresentada no terminal, imprime o conteúdo do arquivo por último. Isso significa que o node não bloqueou a execução principal, mas deu prioridade a execução das operações menos custosas (imprimir o conteúdo na tela demora menos do que carregar um arquivo do disco). Dessa forma o programa não precisou aguardar uma resposta à uma requisição mais demorada, para seguir executando as demais linhas de código.
+
 ## Referências
