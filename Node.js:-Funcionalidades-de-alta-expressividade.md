@@ -82,6 +82,6 @@ console.log("Retorno 3")
 ```
 O resultado da execução do programa exemplo acima, é o mesmo quando executado utilizando callbacks e promises. No trecho `const init = async() => {...}`, é declarada uma função assíncrona anônima (async()), cuja execução retorna  o conteúdo do arquivo. Porém, a função aguarda (await) a leitura completa no disco para finalizar a execução do programa. Note que a linha de execução principal também não foi bloqueada nesse caso e o resultado permanece imprimindo o conteúdo do arquivo por último, por ser a operação computacionalmente mais custosa. Vale ressaltar que entre os comandos `console.log(“Retorno 1”)` e `console.log(“Retorno 2”)` existe `console.log(init())` que na saída do terminal é impresso como uma promessa pendente. Isso demonstra que Async/Await é uma abstração sintática em cima das promises, capaz de deixar o código mais legível, facilitando o entendimento das operações assíncronas.
 
-###### Async/Await em aplicações reais...
+###### ASYNC/AWAIT EM APLICAÇÕES REAIS...
 
 ## Referências
