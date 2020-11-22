@@ -18,8 +18,7 @@ const fs = require('fs')
 // Imprime a string na tela.
 console.log("Retorno 1")
 
-// Função de retorno que imprime na tela
-// o conteúdo recebido como parâmetro.
+// Função de retorno que imprime na tela o conteúdo recebido como parâmetro.
 function callback(err, contents) {
     console.log(err, String(contents))
 }
