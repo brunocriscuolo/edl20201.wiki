@@ -32,5 +32,33 @@ Nesse exemplo, como a função de callback é chamada entre as linhas `console.l
 
 As **Promises** são objetos JavaScript que representam um valor de retorno disponível no presente, no futuro ou nunca, podendo ser resolvida (com sucesso) ou rejeitada (com erro). A resolução e rejeição da promessa são métodos de callback implementados para tal objeto. Enquanto na implementação dos callbacks as funções serão chamadas de volta ao término de um evento, com o uso de promises, o programa retorna de imediato uma promessa de que um valor pode ser retornado ou não. Uma boa analogia para entender o conceito das promises são as filas de atendimento de estabelecimentos, onde você, ao invés de ser atendido diretamente, recebe uma senha (promessa) para ser chamado depois. A desvantagem  da implementação usando promises é similar a descrita nos callbacks, isto é, quando usadas de forma encadeada entre diversas funções, tornam o tratamento de erros e a legibilidade do código bastante complexa. Tratar essa complexidade, é o grande desafio na programação assíncrona e nesse contexto é que o Async/Await ganha destaque. Abaixo está um exemplo de promise desenvolvida em Node.js.
 
+```javascript
+
+const fs = require('fs')
+
+console.log("Retorno 1")
+
+const readFile = file => new Promise((resolve, reject) => {
+  fs.readFile(file, (err, content)) => {
+    if (err) {
+      reject(err)
+    } else {
+      resolve(contents)
+      }
+  })
+})
+
+readFile('./entrada.txt').then(contents => {
+  console.log(String(contents))
+})
+
+console.log("Retorno 2")
+
+console.log("Retorno 3")
+
+```
+
+No exemplo acima, é instanciado o objeto Promise em uma arrow function que recebe como parâmetro o arquivo que se deseja ler. Ao instanciar essa promessa, também são declaradas as funções de callback resolve e reject. Quando a leitura do arquivo é executada no trecho readFile(‘./entrada.txt’), caso ocorra uma exceção, a promessa é rejeitada retornando um erro. Caso contrário, a promessa será resolvida (then), devolvendo o conteúdo do arquivo carregado. Pela resultado da execução, podemos notar que assim como nos callbacks, a assincronia se mantém com o uso das promises.
+
 
 ## Referências
