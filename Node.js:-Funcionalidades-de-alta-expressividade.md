@@ -60,5 +60,25 @@ console.log("Retorno 3")
 
 No exemplo acima, é instanciado o objeto Promise em uma arrow function que recebe como parâmetro o arquivo que se deseja ler. Ao instanciar essa promessa, também são declaradas as funções de callback resolve e reject. Quando a leitura do arquivo é executada no trecho `readFile(‘./entrada.txt’)`, caso ocorra uma exceção, a promessa é rejeitada retornando um erro. Caso contrário, a promessa será resolvida (then), devolvendo o conteúdo do arquivo carregado. Pela resultado da execução, podemos notar que assim como nos callbacks, a assincronia se mantém com o uso das promises.
 
+**Async/Await** consiste em uma abstração sintática, de alto nível, das Promises (também chamada de “açúcar sintático”) que permite ao programa aguardar as chamadas realizadas aos métodos assíncronos. Dessa forma, as funções com o prefixo “async” são decoradas, e toda função “async” pode ser esperada (await). É importante destacar que ao utilizar os comandos async e await, todos os retornos são promises, pois a grande vantagem dessa abordagem é fazer com que um código executado de forma assíncrona pareça um código síncrono, tornado o programa mais legível, com a manutenção facilitada e próximo de uma abordagem mais tradicional de programação. Abaixo está um exemplo utilizando async/await em Node.js.
+
+```javascript
+
+const fs = require('fs')
+
+console.log("Retorno 1")
+
+const init = async() => {
+    const contents = await readFile('./entrada.txt')
+    console.log(String(contents))
+}
+console.log(init())
+
+console.log("Retorno 2")
+
+console.log("Retorno 3")
+
+```
+O resultado da execução do programa exemplo acima, é o mesmo quando executado utilizando callbacks e promises. No trecho `const init = async() => {...}`, é declarada uma função assíncrona anônima (async()), cuja execução retorna  o conteúdo do arquivo. Porém, a função aguarda (await) a leitura completa no disco para finalizar a execução do programa. Note que a linha de execução principal também não foi bloqueada nesse caso e o resultado permanece imprimindo o conteúdo do arquivo por último, por ser a operação computacionalmente mais custosa. Vale ressaltar que entre os comandos `console.log(“Retorno 1”)` e `console.log(“Retorno 2”)` existe `console.log(init())` que na saída do terminal é impresso como uma promessa pendente. Isso demonstra que Async/Await é uma abstração sintática em cima das promises, capaz de deixar o código mais legível, facilitando o entendimento das operações assíncronas.
 
 ## Referências
