@@ -2,3 +2,5 @@ O [Node.js](https://nodejs.org/en/) foi criado pelo pesquisador e engenheiro de 
 O código-fonte do Node.js segue o modelo open source (código aberto) e é mantido atualmente pelo projeto [OpenJS](https://openjsf.org/) como parte da instituição [The Linux Foundation](https://pt-br.facebook.com/login/).
 
 ## Características e classificação
+
+## Referências
