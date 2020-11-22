@@ -3,6 +3,6 @@ O código-fonte do Node.js segue o modelo open source (código aberto) e é mant
 
 ## Características e classificação
 ## Funcionalidades de alta expressividade
-#### 1. Arrow Function, Partial Function e Currying
+##### 1. Arrow Function, Partial Function e Currying
 #### 2. Callbacks, Promises e Async/Await
 ## Referências
