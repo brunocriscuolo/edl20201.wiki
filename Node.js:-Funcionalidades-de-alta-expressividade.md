@@ -58,7 +58,7 @@ console.log("Retorno 3")
 
 ```
 
-No exemplo acima, é instanciado o objeto Promise em uma arrow function que recebe como parâmetro o arquivo que se deseja ler. Ao instanciar essa promessa, também são declaradas as funções de callback resolve e reject. Quando a leitura do arquivo é executada no trecho readFile(‘./entrada.txt’), caso ocorra uma exceção, a promessa é rejeitada retornando um erro. Caso contrário, a promessa será resolvida (then), devolvendo o conteúdo do arquivo carregado. Pela resultado da execução, podemos notar que assim como nos callbacks, a assincronia se mantém com o uso das promises.
+No exemplo acima, é instanciado o objeto Promise em uma arrow function que recebe como parâmetro o arquivo que se deseja ler. Ao instanciar essa promessa, também são declaradas as funções de callback resolve e reject. Quando a leitura do arquivo é executada no trecho `readFile(‘./entrada.txt’)`, caso ocorra uma exceção, a promessa é rejeitada retornando um erro. Caso contrário, a promessa será resolvida (then), devolvendo o conteúdo do arquivo carregado. Pela resultado da execução, podemos notar que assim como nos callbacks, a assincronia se mantém com o uso das promises.
 
 
 ## Referências
