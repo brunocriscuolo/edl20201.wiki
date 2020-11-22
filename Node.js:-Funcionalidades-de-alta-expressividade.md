@@ -2,7 +2,13 @@ O [Node.js](https://nodejs.org/en/) foi criado pelo pesquisador e engenheiro de 
 O código-fonte do Node.js segue o modelo open source (código aberto) e é mantido atualmente pelo projeto [OpenJS](https://openjsf.org/) como parte da instituição [The Linux Foundation](https://pt-br.facebook.com/login/).
 
 ## Características e classificação
+
 ## Funcionalidades de alta expressividade
-##### 1. Arrow Function, Partial Function e Currying
+
+#### 1. Arrow Function, Partial Function e Currying
+
 #### 2. Callbacks, Promises e Async/Await
+*2.1 Callbacks*  
+Callbacks são funções contendo trecho de códigos executáveis que são passadas como argumento para outras funções, cujas chamadas ocorrem quando um evento é finalizado. Embora tenha destaque no Node.js por ser executado de forma assíncrona, esse mecanismo também está presente no contexto de programação síncrona. A diferença fundamental entre os dois modelos de execução é que na programação síncrona, as linhas de código são executadas linha após linha, portanto, ao utilizar um callback que realiza uma tarefa computacionalmente custosa, existe uma perda relacionada ao tempo de execução do programa. Um exemplo desse tipo de atraso são as operações de I/O como leitura e escrita de arquivos no disco. Nesse caso, quando um callback é executado de forma síncrona, o programa aguarda o fim do bloqueio por I/O para executar a linha subsequente no código, até que a resposta da função de callback seja retornada. Uma solução para o caso apresentado, seria executar o programa separado por threads. Já na programação assíncrona em Node.js, esse bloqueio da thread principal não existe, pois as operação menos custosas são priorizadas, enquanto são resolvidas as operações de I/O por exemplo, que estariam bloqueadas no modelo síncrono. A grande desvantagem do uso das funções de callback de forma assíncrona se deve ao fato de que, quando encadeadas, trazem grande complexibilidade de leitura, entendimento e manutenção dos código. Além disso, pelo fato de serem assíncronas, o programador pode perder o controle do que está sendo executado. Esse efeito é conhecido como “callback hell”. Para minimizar o problema do callback hell, surgiram as Promises que serão abordadas a seguir. Abaixo está um exemplo de callback escrito em Node.js.
+
 ## Referências
